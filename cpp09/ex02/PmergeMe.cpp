@@ -79,16 +79,17 @@ void	PmergeMe::sortVector(std::vector<int>& vec)
 	}
 	sortVector(mainChain);
 
-	// pend[i] = partner of mainChain[i]; the straggler (odd size) goes last and has no partner
+	// pend[i] = partner of mainChain[i];
 	std::vector<int>	pend;
 	for (size_t i = 0; i < mainChain.size(); i++)
 		for (size_t j = 0; j < pairs.size(); j++)
 			if (pairs[j].first == mainChain[i])
 			{
 				pend.push_back(pairs[j].second);
-				pairs.erase(pairs.begin() + j);
+				pairs.erase(pairs.begin() + j);		// to avoid duplicates
 				break;
 			}
+	// the straggler (odd size) goes last and has no partner
 	if (vec.size() % 2)
 		pend.push_back(vec.back());
 
